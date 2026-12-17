@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎅🏖️ Correspondencia Santa (Edición Playa)
 
-## Getting Started
+Aplicación web para enviar cartas a Santa Claus y recibir una respuesta personalizada generada con **Gemini** a través de **Vertex AI**.
 
-First, run the development server:
+## ✨ Sobre el proyecto
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Este proyecto nació como una actividad propuesta por la iniciativa **12 días de Gemini** para construir la **correspondencia de Santa**.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+En lugar del clásico taller nevado del Polo Norte, mi elección creativa fue un **Papá Noel playero**: un Santa Claus de vacaciones de verano que lee y responde las cartas directamente desde la playa, con un tono cálido, relajado, mágico y lleno de humor veraniego.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Tecnologías
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Framework:** [Next.js](https://nextjs.org) (App Router) + TypeScript
+- **Estilos:** Tailwind CSS
+- **IA:** [`@google/genai`](https://www.npmjs.com/package/@google/genai) conectado a Vertex AI (`gemini-3.7-flash`)
+- **Contenedor:** Docker (listo para Cloud Run)
 
-## Learn More
+## 🚀 Cómo ejecutarlo localmente
 
-To learn more about Next.js, take a look at the following resources:
+1. **Clona el repositorio:**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   git clone git@github.com:lau-ibarra/correspondencia-santa.git
+   cd correspondencia-santa
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. **Instala las dependencias:**
 
-## Deploy on Vercel
+   ```bash
+   npm install
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3. **Configura las variables de entorno:**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   Copia `.env.example` a `.env.local` y completa el ID de tu proyecto de Google Cloud con Vertex AI habilitado:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+   ```env
+   GOOGLE_CLOUD_PROJECT=tu-proyecto-gcp
+   GOOGLE_CLOUD_LOCATION=global
+   GEMINI_MODEL_ID=gemini-3.7-flash
+   ```
+
+4. **Inicia el servidor de desarrollo:**
+
+   ```bash
+   npm run dev
+   ```
+
+   Abre [http://localhost:3000](http://localhost:3000) en tu navegador para escribirle tu carta a Santa.
