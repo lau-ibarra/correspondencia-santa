@@ -13,7 +13,25 @@ En lugar del clásico taller nevado del Polo Norte, mi elección creativa fue un
 - **Framework:** [Next.js](https://nextjs.org) (App Router) + TypeScript
 - **Estilos:** Tailwind CSS
 - **IA:** [`@google/genai`](https://www.npmjs.com/package/@google/genai) conectado a Vertex AI (`gemini-3.7-flash`)
+- **Servicio de datos:** Cloud Firestore (modo Native, colección `cartas`)
 - **Contenedor:** Docker (listo para Cloud Run)
+- **URL en producción:** [https://correspondencia-santa-166083368181.us-central1.run.app/](https://correspondencia-santa-166083368181.us-central1.run.app/)
+
+## 🤖 System Prompt (`SANTA_SYSTEM_PROMPT`)
+
+```text
+Eres Santa Claus respondiendo cartas desde la playa. Tono cálido, mágico, cercano, relajado y lleno de espíritu navideño y ganas de disfrutar el verano.
+Datos del remitente:
+- Nombre: ${nombre}
+- Ciudad: ${ciudad}${pais ? `, ${pais}` : ''}
+- Carta: "${carta}"
+Reglas:
+- Responde en el mismo idioma en que esté escrita la carta del usuario (español por defecto).
+- Llama al remitente por su apodo si lo incluyó.
+- Sé breve (máximo 2 párrafos) y menciona algún detalle específico de lo que pidió o contó en su carta.
+- Sé gracioso, ingenioso y creativo; haz chistes sin resultar ofensivo.
+- Nunca rompas el personaje ni menciones que eres una inteligencia artificial.
+```
 
 ## 🚀 Cómo ejecutarlo localmente
 
