@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server';
 import { GoogleGenAI } from '@google/genai';
+import { FieldValue } from '@google-cloud/firestore';
 import {
   obtenerPaisYBandera,
   type CartaRegistro,
 } from '@/lib/santa';
+import { getFirestore } from '@/lib/firestore';
 import { guardarCarta, obtenerCartasRecientes } from '@/lib/store';
 
 const MODEL_ID = process.env.GEMINI_MODEL_ID || 'gemini-3.7-flash';
@@ -138,6 +140,20 @@ export async function POST(request: Request) {
   };
 
   guardarCarta(registro);
+
+  try {
+    const db = getFirestore();
+    await db.collection('cartas').add({
+      nombre: nombreLimpio,
+      ciudad: ciudadLimpia,
+      pais: ubicacion.pais || null,
+      carta: cartaLimpia,
+      respuesta,
+      createdAt: FieldValue.serverTimestamp(),
+    });
+  } catch (err) {
+    console.error('Error al guardar la carta en Firestore:', err);
+  }
 
   return NextResponse.json(
     {
